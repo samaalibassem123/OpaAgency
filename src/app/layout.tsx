@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
   },
+  verification: {
+    google: "dnZt_u65YSiWSBWwEuxjZwH--V9mPnOHUs5QYcBuxQc",
+  },
 };
 
 const jsonLd = {

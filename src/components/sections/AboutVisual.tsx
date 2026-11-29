@@ -22,10 +22,10 @@ export function AboutVisual() {
       <motion.div
         whileHover={reduceMotion ? {} : { scale: 1.025 }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-square flex flex-col items-center justify-center"
+        className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[400/490] flex flex-col items-center justify-center"
       >
         <svg
-          viewBox="0 0 400 400"
+          viewBox="0 0 400 490"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +36,7 @@ export function AboutVisual() {
               <feGaussianBlur stdDeviation="3" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
-            <linearGradient id="apexGrad" x1="150" y1="80" x2="250" y2="140" gradientUnits="userSpaceOnUse">
+            <linearGradient id="apexGrad" x1="136" y1="48" x2="264" y2="134" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#0F172A" />
               <stop offset="100%" stopColor="#1E293B" />
             </linearGradient>
@@ -45,7 +45,7 @@ export function AboutVisual() {
           {/* Precision Print Calibration Circles (Die-cut & registration guide lines) */}
           <motion.circle
             cx="200"
-            cy="210"
+            cy="245"
             r="165"
             stroke="rgba(15, 23, 42, 0.08)"
             strokeWidth="1"
@@ -53,10 +53,10 @@ export function AboutVisual() {
             fill="none"
             animate={reduceMotion ? {} : { rotate: 360 }}
             transition={{ repeat: Infinity, duration: 55, ease: "linear" }}
-            style={{ transformOrigin: "200px 210px" }}
+            style={{ transformOrigin: "200px 245px" }}
           />
-          <circle cx="200" cy="210" r="135" stroke="rgba(15, 23, 42, 0.04)" strokeWidth="1" fill="none" />
-          <circle cx="200" cy="210" r="105" stroke="rgba(15, 23, 42, 0.03)" strokeWidth="1" strokeDasharray="2 4" fill="none" />
+          <circle cx="200" cy="245" r="135" stroke="rgba(15, 23, 42, 0.04)" strokeWidth="1" fill="none" />
+          <circle cx="200" cy="245" r="105" stroke="rgba(15, 23, 42, 0.03)" strokeWidth="1" strokeDasharray="2 4" fill="none" />
 
 
 
@@ -65,9 +65,9 @@ export function AboutVisual() {
               Stroke width 26px with high-precision stroke-linecap="round"
              ------------------------------------------------------------- */}
 
-          {/* Path 1: Top Apex / Roof (Noir Profond #0F172A) */}
+          {/* Path 1: Roof (Noir Profond #0F172A) */}
           <motion.path
-            d="M150 140 L200 80 L250 140"
+            d="M 136 134 L 200 48 L 264 134"
             stroke="url(#apexGrad)"
             strokeWidth="26"
             strokeLinecap="round"
@@ -76,38 +76,66 @@ export function AboutVisual() {
             initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
           />
 
-          {/* Path 2: Middle Yellow Loop (Jaune Process #F3C215) */}
+          {/* Path 2: Chimney (Noir Profond #0F172A) */}
           <motion.path
-            d="M140 185 C140 160, 260 160, 260 185 C260 210, 140 210, 140 235"
+            d="M 242 56 L 242 104"
+            stroke="url(#apexGrad)"
+            strokeWidth="26"
+            strokeLinecap="round"
+            fill="none"
+            initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          />
+
+          {/* Path 3: Top Dark Bar + First Left U-Turn top (#0F172A) */}
+          <motion.path
+            d="M 264 172 L 148 172 A 22 22 0 0 0 126 194"
+            stroke="url(#apexGrad)"
+            strokeWidth="26"
+            strokeLinecap="round"
+            fill="none"
+            initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
+          />
+
+          {/* Path 4: Yellow Ribbon (Jaune Process #F3C215) */}
+          <motion.path
+            d="M 126 194 A 22 22 0 0 0 148 216 L 282 216 A 22 22 0 0 1 282 260 L 112 260 A 22 22 0 0 0 90 282"
             stroke="#F3C215"
             strokeWidth="26"
             strokeLinecap="round"
+            strokeLinejoin="round"
             fill="none"
             initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           />
 
-          {/* Path 3: Magenta Ribbon Loop (Magenta Primaire #D41A78) */}
+          {/* Path 5: Magenta Ribbon (Magenta Primaire #D41A78) */}
           <motion.path
-            d="M140 235 C140 260, 260 260, 260 285 C260 305, 140 305, 140 325"
+            d="M 90 282 A 22 22 0 0 0 112 304 L 296 304 A 22 22 0 0 1 296 348 L 132 348 A 22 22 0 0 0 110 370"
             stroke="#D41A78"
             strokeWidth="26"
             strokeLinecap="round"
+            strokeLinejoin="round"
             fill="none"
             initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
           />
 
-          {/* Path 4: Bottom Cyan Cradle Loop (Cyan Pur #2DB8D3) */}
+          {/* Path 6: Cyan Bar + Detached Cradle Arc (Cyan Pur #2DB8D3) */}
           <motion.path
-            d="M140 325 C140 365, 260 365, 260 325"
+            d="M 110 370 A 22 22 0 0 0 132 392 L 276 392"
             stroke="#2DB8D3"
             strokeWidth="26"
             strokeLinecap="round"
@@ -115,7 +143,20 @@ export function AboutVisual() {
             initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.55 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.58 }}
+          />
+
+          {/* Path 7: Detached Bottom Cradle (Cyan Pur #2DB8D3) */}
+          <motion.path
+            d="M 144 428 Q 200 456 256 428"
+            stroke="#2DB8D3"
+            strokeWidth="26"
+            strokeLinecap="round"
+            fill="none"
+            initial={reduceMotion ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.68 }}
           />
         </svg>
       </motion.div>

@@ -1168,15 +1168,25 @@ export function GlassReveal21st({ tuning, ...props }: GlassReveal21stProps) {
 /* ------------------------------------------------------------------ *
  * OPA Imprimerie Official Emblem & Logo Reveal Preset
  * ------------------------------------------------------------------ */
-export const MARK_OPA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- Top Roof / Apex -->
-  <path d="M150 140 L200 80 L250 140" stroke="#0F172A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <!-- Middle Yellow Loop -->
-  <path d="M140 185 C140 160, 260 160, 260 185 C260 210, 140 210, 140 235" stroke="#F3C215" stroke-width="26" stroke-linecap="round" fill="none"/>
-  <!-- Magenta Loop -->
-  <path d="M140 235 C140 260, 260 260, 260 285 C260 305, 140 305, 140 325" stroke="#D41A78" stroke-width="26" stroke-linecap="round" fill="none"/>
-  <!-- Bottom Cyan Cradle -->
-  <path d="M140 325 C140 365, 260 365, 260 325" stroke="#2DB8D3" stroke-width="26" stroke-linecap="round" fill="none"/>
+export const MARK_OPA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 490" width="400" height="490">
+  <!-- Roof & Chimney (#0F172A) -->
+  <path d="M 136 134 L 200 48 L 264 134" stroke="#0F172A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 242 56 L 242 104" stroke="#0F172A" stroke-width="26" stroke-linecap="round" fill="none"/>
+
+  <!-- Top Dark Horizontal Bar + Top Half of First Left U-Turn (#0F172A) -->
+  <path d="M 264 172 L 148 172 A 22 22 0 0 0 126 194" stroke="#0F172A" stroke-width="26" stroke-linecap="round" fill="none"/>
+
+  <!-- Bottom Half of First Left U-Turn + 2 Horizontal Yellow Bars + Right U-Turn + Top Half of Second Left U-Turn (#F3C215) -->
+  <path d="M 126 194 A 22 22 0 0 0 148 216 L 282 216 A 22 22 0 0 1 282 260 L 112 260 A 22 22 0 0 0 90 282" stroke="#F3C215" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Bottom Half of Second Left U-Turn + 2 Horizontal Magenta Bars + Right U-Turn + Top Half of Third Left U-Turn (#D41A78) -->
+  <path d="M 90 282 A 22 22 0 0 0 112 304 L 296 304 A 22 22 0 0 1 296 348 L 132 348 A 22 22 0 0 0 110 370" stroke="#D41A78" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Bottom Half of Third Left U-Turn + Bottom Horizontal Cyan Bar (#2DB8D3) -->
+  <path d="M 110 370 A 22 22 0 0 0 132 392 L 276 392" stroke="#2DB8D3" stroke-width="26" stroke-linecap="round" fill="none"/>
+
+  <!-- Detached Bottom Cradle Arc (#2DB8D3) -->
+  <path d="M 144 428 Q 200 456 256 428" stroke="#2DB8D3" stroke-width="26" stroke-linecap="round" fill="none"/>
 </svg>`
 
 export interface GlassRevealOpaProps extends Omit<GlassIconRevealProps, "logo"> {

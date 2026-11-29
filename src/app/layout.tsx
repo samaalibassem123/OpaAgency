@@ -39,10 +39,10 @@ export const metadata: Metadata = {
       "Manufacture de packaging de prestige, boîtes rigides, dorure à chaud et impressions corporate haute fidélité à Tunis.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=85&w=1200",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "OPA Imprimerie — Packaging de Luxe et Impression d'Exception",
+        alt: "OPA Imprimerie — Our Print Agency",
       },
     ],
   },
@@ -51,14 +51,20 @@ export const metadata: Metadata = {
     title: "OPA Imprimerie | Packaging & Impression de Luxe",
     description:
       "Manufacture de packaging de prestige, boîtes rigides et dorure à chaud à Tunis.",
-    images: ["https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=85&w=1200"],
+    images: ["/twitter-image.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   verification: {
     google: "dnZt_u65YSiWSBWwEuxjZwH--V9mPnOHUs5QYcBuxQc",
@@ -72,7 +78,7 @@ const jsonLd = {
   alternateName: "OPA Imprimerie",
   url: siteConfig.url,
   logo: `${siteConfig.url}/images/opa-logo.png`,
-  image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=85&w=1200",
+  image: `${siteConfig.url}/opengraph-image.png`,
   telephone: siteConfig.phoneDisplay,
   email: siteConfig.email,
   sameAs: [siteConfig.social.instagram, siteConfig.social.facebook],

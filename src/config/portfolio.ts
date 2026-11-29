@@ -16,7 +16,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Packaging & Boîtes",
     description:
       "Boîte rigide 2mm rembordée et coffret zéro déchet à double usage avec miroir intégré et compartiments amovibles. Habillage bleu nuit céleste, découpe croissant de lune et dorure à chaud or éclatante.",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/portfolio-perfume-box.jpg",
     aspect: "portrait",
     clientSector: "Bijouterie Fine & Joaillerie Artisanale",
     materials: ["Carton rigide 2mm rembordé", "Papier teinté dans la masse 350g", "Mousse suédine haute densité"],
@@ -30,7 +30,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Packaging & Boîtes",
     description:
       "Gamme complète d'emballages cosmétiques : étuis sérum 30ml, pots de crème et lait corporel. Dielines techniques adaptées, marquage à chaud rose gold et pelliculage Soft-Touch soyeux.",
-    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/portfolio-cosmetic-folding.jpg",
     aspect: "portrait",
     clientSector: "Dermocosmétique Naturelle (Figues & Barbarie)",
     materials: ["Carton blanc couché 300g/350g", "Papier texturé rose poudré"],
@@ -44,7 +44,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Édition & Identité",
     description:
       "Coffret d'aromathérapie intégrant 6 flacons d'huiles essentielles pures de Tabarka / Aïn Draham et un jeu de 42 cartes olfactives illustrées. Papier kraft naturel et respect absolu de l'environnement.",
-    image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/portfolio-cards-duplex.jpg",
     aspect: "square",
     clientSector: "Aromathérapie, Spas & Centres de Bien-Être",
     materials: ["Carton kraft naturel recyclable", "Cartes 350g vernies mat"],
@@ -58,7 +58,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Packaging & Boîtes",
     description:
       "Sacs shopping de luxe confectionnés en papier vergé blanc haut de gamme avec poignées ruban satin vert olive, renforts carton en fond et monogramme imprimé en sérigraphie et dorure.",
-    image: "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/portfolio-folder-diecut.jpg",
     aspect: "landscape",
     clientSector: "Boutique Mode & Prêt-à-Porter Féminin",
     materials: ["Papier vergé blanc épais 190g", "Renforts fond carton gris 400g", "Rubans satin 25mm"],
@@ -72,7 +72,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Grand Format & Textile",
     description:
       "Aménagement visuel intégral de showroom commercial : drapeaux publicitaires extérieurs (flags) résistants aux intempéries, habillage mural en vinyle adhésif et enseigne de façade.",
-    image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/portfolio-signage-dibond.jpg",
     aspect: "landscape",
     clientSector: "Literie & Équipement de la Maison",
     materials: ["Textile maille drapeau 115g respirant", "Vinyle adhésif polymère monomère"],
@@ -86,7 +86,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Packaging & Boîtes",
     description:
       "Boîte cartonnée prestige pour chocolats fins et kaak warka avec fenêtre découpée transparente, calages alvéolés thermoformés 30 pièces et liseré doré protecteur.",
-    image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/hero-luxury-box.jpg",
     aspect: "landscape",
     clientSector: "Chocolaterie Fine & Pâtisserie Traditionnelle",
     materials: ["Carton couché 300g apte au contact alimentaire", "Film fenêtre PET cristal"],
@@ -100,7 +100,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Dorure & Gaufrage",
     description:
       "Gamme d'étiquettes adhésives imperméables aux huiles essentielles pour parfums de linge et savons noirs. Décors floraux aquarellés, typographie moderne et découpe à mi-chair.",
-    image: "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/service-finishing.jpg",
     aspect: "portrait",
     clientSector: "Senteurs d'Intérieur & Cosmétique Maison",
     materials: ["Vinyle adhésif blanc mat résistant à l'eau et aux huiles"],
@@ -114,7 +114,7 @@ export const portfolioItems: PortfolioItem[] = [
     categoryLabel: "Grand Format & Textile",
     description:
       "Personnalisation textile en impression DTF (Direct To Film) et presse à chaud industrielle : t-shirts techniques respirants, sweats hoodies et casquettes brodées pour promotions.",
-    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=85&w=1200",
+    image: "/images/service-textile.jpg",
     aspect: "portrait",
     clientSector: "Écoles, Universités & Événements Corporate",
     materials: ["Textile coton peigné 180g", "Polyester technique respirant"],

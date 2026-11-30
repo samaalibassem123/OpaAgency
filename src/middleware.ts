@@ -3,10 +3,10 @@ import { NextRequest, NextResponse } from "next/server";
 /**
  * Builds the per-request Content Security Policy header string.
  * Derives allowlists strictly from audited application origins:
- * - GTM (GTM-NCV9XNKN) & Google Analytics
  * - Unsplash (WorkflowTimeline imagery)
  * - OpenStreetMap (FooterMap embedded iframes)
  * - WhatsApp (Contact form/CTA form-action)
+ * - Vercel Toolbar (Preview deployments only)
  */
 function buildCspHeader(
   nonce: string,
@@ -18,8 +18,6 @@ function buildCspHeader(
     "'self'",
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
-    "https://www.googletagmanager.com",
-    "https://www.google-analytics.com",
     ...(isPreview ? ["https://vercel.live"] : []),
     ...(isDev ? ["'unsafe-eval'"] : []),
   ].join(" ");
@@ -37,9 +35,6 @@ function buildCspHeader(
     "https://images.unsplash.com",
     "https://*.unsplash.com",
     "https://*.openstreetmap.org",
-    "https://www.googletagmanager.com",
-    "https://www.google-analytics.com",
-    "https://*.google-analytics.com",
     ...(isPreview ? ["https://vercel.live", "https://vercel.com"] : []),
   ].join(" ");
 
@@ -52,17 +47,11 @@ function buildCspHeader(
   const frameSrc = [
     "'self'",
     "https://www.openstreetmap.org",
-    "https://www.googletagmanager.com",
     ...(isPreview ? ["https://vercel.live"] : []),
   ].join(" ");
 
   const connectSrc = [
     "'self'",
-    "https://www.googletagmanager.com",
-    "https://*.googletagmanager.com",
-    "https://www.google-analytics.com",
-    "https://*.google-analytics.com",
-    "https://*.analytics.google.com",
     ...(isPreview ? ["https://vercel.live", "wss://ws-us3.pusher.com"] : []),
     ...(isDev ? ["ws:", "wss:"] : []),
   ].join(" ");

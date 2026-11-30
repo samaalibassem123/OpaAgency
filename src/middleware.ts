@@ -25,6 +25,7 @@ function buildCspHeader(nonce: string, isDev: boolean, isHttps: boolean): string
     "https://www.google-analytics.com",
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
+    "https://vercel.live",
     ...(isDev ? ["ws:", "wss:"] : []),
   ].join(" ");
 

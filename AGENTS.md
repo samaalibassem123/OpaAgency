@@ -37,15 +37,17 @@ This document governs all architectural, design, engineering, animation, quality
 
 | Technology | Role & Architecture Standard |
 | :--- | :--- |
-| **Next.js (App Router)** | Latest stable App Router (`src/app/`). Server Components by default. |
-| **React & React-DOM** | React 19. Strict SSR hydration boundaries; zero hydration mismatches. |
+| **Next.js 16.4.6 (App Router)** | App Router (`src/app/`) with Turbopack. Server Components by default; dynamic SSR for per-request CSP nonces. |
+| **React 19 & React-DOM** | React 19. Strict SSR hydration boundaries; zero hydration mismatches. |
 | **TypeScript** | Strict mode (`strict: true`). Zero `any` usage. Explicit interfaces for all data. |
 | **Tailwind CSS** | Utility-first styling with custom CSS variables and glassmorphism tokens. |
-| **shadcn/ui** | Accessible UI primitives installed via the official shadcn MCP or CLI. |
+| **shadcn/ui (4.23.1)** | Accessible UI primitives installed via the official shadcn MCP or CLI. |
 | **Lucide React** | Unified icon library. Consistent stroke widths (`strokeWidth={1.5}`). |
-| **GSAP & ScrollTrigger**| Scroll-driven animations, pinned editorial layouts, and text reveals via `useGSAP`. |
+| **GSAP (3.15.1) & ScrollTrigger**| Scroll-driven animations, pinned editorial layouts, and text reveals via `useGSAP`. |
 | **Framer Motion / Motion** | Component entry/exit, interactive modals, mobile navigation, and micro-interactions. |
-| **Playwright** | End-to-end responsive verification and cross-browser testing via Playwright MCP. |
+| **Lenis (1.3.29)** | Smooth scrolling orchestration via `SmoothScrollProvider`. |
+| **Zod (4.6.7)** | Server-side schema validation for contact/quotation submissions. |
+| **Playwright** | End-to-end responsive verification and cross-browser testing (`npm run test:verify`). |
 
 ---
 
@@ -74,25 +76,40 @@ This document governs all architectural, design, engineering, animation, quality
 │   └── fonts/                          # Local custom typography (if needed)
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx                  # Root layout with fonts, metadata, and JSON-LD
+│   │   ├── layout.tsx                  # Async root layout: Geist font, metadata, JSON-LD, nonce propagation
+│   │   ├── loading.tsx                 # Route-level glass reveal / vector fallback loader
+│   │   ├── not-found.tsx               # Custom 404 page
 │   │   ├── page.tsx                    # Master one-page landing assembly
 │   │   └── globals.css                 # Master tokens, glassmorphism, and grain
 │   ├── components/
-│   │   ├── layout/                     # Global layout (Navbar, Footer)
+│   │   ├── layout/                     # Global layout (Navbar, Footer, FooterMap)
+│   │   ├── providers/                  # Client providers (SmoothScrollProvider)
 │   │   ├── sections/                   # Individual landing page sections
 │   │   │   ├── Hero.tsx
 │   │   │   ├── About.tsx
+│   │   │   ├── AboutVisual.tsx
 │   │   │   ├── Services.tsx
 │   │   │   ├── Portfolio.tsx
+│   │   │   ├── WorkflowTimeline.tsx
+│   │   │   ├── Organigramme.tsx
 │   │   │   ├── WhyChooseUs.tsx
 │   │   │   └── Contact.tsx
-│   │   ├── ui/                         # shadcn/ui and custom primitives
-│   │   └── shared/                     # Reusable widgets (SectionHeading, Badge, Modal)
+│   │   ├── ui/                         # shadcn/ui and custom primitives (Select, OpaLogo, GlassRevealOpa)
+│   │   └── shared/                     # Reusable widgets (SectionHeading, InitialLoader, ScrollReveal)
+│   ├── features/
+│   │   └── contact/                    # Modular quotation configurator feature
+│   │       ├── components/             # ContactForm, ContactSummary, steps/
+│   │       ├── schemas/                # Zod validation schemas (contact.ts)
+│   │       ├── server/                 # Server Actions (actions.ts) & queries (queries.ts)
+│   │       ├── index.ts
+│   │       └── types.ts
 │   ├── config/                         # Static content, services data, site metadata
 │   ├── hooks/                          # Custom React hooks (useScroll, useMediaQuery)
 │   ├── lib/                            # Utility helpers (cn, formatters, animations)
-│   └── types/                          # Strict TypeScript type definitions
+│   ├── types/                          # Strict TypeScript type definitions
+│   └── middleware.ts                   # Per-request cryptographic nonce CSP & request header forwarding
 ├── AGENTS.md                           # Master project directive (this file)
+├── next.config.ts                      # Next.js config & static security headers
 └── package.json
 ```
 
@@ -100,10 +117,10 @@ This document governs all architectural, design, engineering, animation, quality
 
 ## 5. Architecture Conventions: Single-Page Excellence
 
-1. **Strictly One Primary Route (`/`):** OPA requires a high-impact, single-page presentation. No extraneous routes, dashboards, authentication, or backend databases.
-2. **Server Component Root:** `src/app/page.tsx` must remain a Server Component. It imports static configuration from `src/config/` and renders semantic section components.
-3. **Leaf-Node Interactivity:** Push `"use client"` exclusively down to interactive components (e.g., mobile drawer toggle, lightbox viewer, quotation dialog, and GSAP animation hooks).
-4. **No Server/Database Infrastructure:** The contact form initiates direct client-side WhatsApp triggers (`https://wa.me/21621808818?text=...`) or `mailto:` protocol. No database is needed.
+1. **Strictly One Primary Route (`/`):** OPA requires a high-impact, single-page presentation. No extraneous routes, dashboards, or authentication.
+2. **Server Component Root:** `src/app/page.tsx` remains a Server Component. `src/app/layout.tsx` is an `async` Server Component that reads the per-request `x-nonce` header (`await headers()`) for strict CSP nonce propagation.
+3. **Leaf-Node Interactivity:** Push `"use client"` exclusively down to interactive components (e.g., mobile drawer toggle, lightbox viewer, contact configurator steps, and GSAP/Framer Motion hooks).
+4. **Feature-Based Contact Submission:** The quotation configurator lives under `src/features/contact/` and submits via a Next.js Server Action (`submitContactAction`) validated with Zod (prepared for Google Sheets integration), alongside direct WhatsApp CTAs (`https://wa.me/21621808818`).
 
 ---
 
@@ -184,9 +201,12 @@ This document governs all architectural, design, engineering, animation, quality
 
 ## 13. Security Rules
 
+- **Nonce-Based Content Security Policy (CSP):** Enforced per request in `src/middleware.ts` using a fresh 128-bit Web Crypto nonce and `'strict-dynamic'`. Production `script-src` must never include `'unsafe-inline'` or `'unsafe-eval'`.
+- **Preview-Only Toolbar Origins:** Vercel Toolbar (`https://vercel.live`, `wss://ws-us3.pusher.com`, etc.) is gated strictly to `process.env.VERCEL_ENV === "preview"`.
+- **Static Security Headers (`next.config.ts`):** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`. Deprecated `X-XSS-Protection` is omitted.
 - **Zero API Key Leaks:** Never hardcode secrets or private tokens in client code or Git repository.
 - **Secure Links:** All external links must include `target="_blank" rel="noopener noreferrer"`.
-- **Input Sanitization:** Contact form inputs must be validated with Zod before triggering mailto/WhatsApp handlers.
+- **Input Sanitization:** Contact form inputs are validated server-side with Zod (`src/features/contact/schemas/contact.ts`) before processing.
 
 ---
 

@@ -165,15 +165,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white text-slate-900 selection:bg-[#D41A78] selection:text-white overflow-x-clip font-sans">
-        {/* Google Tag Manager — noscript fallback */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-NCV9XNKN"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+
 
         {/* Physical Paper Grain Texture Overlay */}
         <div className="paper-grain" aria-hidden="true" />
@@ -181,20 +173,7 @@ export default function RootLayout({
           {children}
         </SmoothScrollProvider>
 
-        {/* Google Tag Manager — loads after page is interactive, zero LCP impact */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-NCV9XNKN');
-            `,
-          }}
-        />
+
       </body>
     </html>
   );

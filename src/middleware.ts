@@ -15,6 +15,8 @@ function buildCspHeader(nonce: string, isDev: boolean, isHttps: boolean): string
     "'strict-dynamic'",
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
+    "https://vercel.live",
+
     ...(isDev ? ["'unsafe-eval'"] : []),
   ].join(" ");
 

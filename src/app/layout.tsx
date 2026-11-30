@@ -5,7 +5,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-
+import { Analytics } from "@vercel/analytics/next"
 // Single unified modern sans-serif font across the entire website
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -158,7 +158,7 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="fr" className={cn("font-sans", geist.variable)}>
+    <html lang="fr" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <head>
         <script
           type="application/ld+json"
@@ -167,13 +167,17 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-white text-slate-900 selection:bg-[#D41A78] selection:text-white overflow-x-clip font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-white text-slate-900 selection:bg-[#D41A78] selection:text-white overflow-x-clip font-sans"
+      >
         {/* Physical Paper Grain Texture Overlay */}
         <div className="paper-grain" aria-hidden="true" />
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>
       </body>
+      <Analytics />
     </html>
   );
 }

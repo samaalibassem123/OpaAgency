@@ -1,7 +1,7 @@
 "use server";
 
 import { contactFormSchema } from "../schemas/contact";
-import { ContactFormData, ContactSubmissionResult } from "../types";
+import { ContactFieldErrors, ContactFormData, ContactSubmissionResult } from "../types";
 
 /**
  * Server action to submit contact / quote requests (ready for Google Sheets, webhook, or CRM integration)
@@ -12,10 +12,18 @@ export async function submitContactAction(
   const parsed = contactFormSchema.safeParse(rawData);
 
   if (!parsed.success) {
+    const fieldErrors: ContactFieldErrors = {};
+    for (const issue of parsed.error.issues) {
+      const field = issue.path[0] as keyof ContactFormData | undefined;
+      if (field && !fieldErrors[field]) {
+        fieldErrors[field] = issue.message;
+      }
+    }
     const errorMsg = parsed.error.issues[0]?.message || "Données de formulaire invalides.";
     return {
       success: false,
       error: errorMsg,
+      fieldErrors,
     };
   }
 

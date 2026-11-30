@@ -107,7 +107,7 @@ This document governs all architectural, design, engineering, animation, quality
 │   ├── hooks/                          # Custom React hooks (useScroll, useMediaQuery)
 │   ├── lib/                            # Utility helpers (cn, formatters, animations)
 │   ├── types/                          # Strict TypeScript type definitions
-│   └── middleware.ts                   # Per-request cryptographic nonce CSP & request header forwarding
+│   └── proxy.ts                        # Per-request cryptographic nonce CSP & request header forwarding
 ├── AGENTS.md                           # Master project directive (this file)
 ├── next.config.ts                      # Next.js config & static security headers
 └── package.json
@@ -201,7 +201,7 @@ This document governs all architectural, design, engineering, animation, quality
 
 ## 13. Security Rules
 
-- **Nonce-Based Content Security Policy (CSP):** Enforced per request in `src/middleware.ts` using a fresh 128-bit Web Crypto nonce and `'strict-dynamic'`. Production `script-src` must never include `'unsafe-inline'` or `'unsafe-eval'`.
+- **Nonce-Based Content Security Policy (CSP):** Enforced per request in `src/proxy.ts` using a fresh 128-bit Web Crypto nonce and `'strict-dynamic'`. Production `script-src` must never include `'unsafe-inline'` or `'unsafe-eval'`.
 - **Preview-Only Toolbar Origins:** Vercel Toolbar (`https://vercel.live`, `wss://ws-us3.pusher.com`, etc.) is gated strictly to `process.env.VERCEL_ENV === "preview"`.
 - **Static Security Headers (`next.config.ts`):** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`. Deprecated `X-XSS-Protection` is omitted.
 - **Zero API Key Leaks:** Never hardcode secrets or private tokens in client code or Git repository.

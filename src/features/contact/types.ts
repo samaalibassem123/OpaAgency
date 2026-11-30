@@ -15,8 +15,11 @@ export interface ContactServiceOption {
   tag: string;
 }
 
+export type ContactFieldErrors = Partial<Record<keyof ContactFormData, string>>;
+
 export type ContactSubmissionResult = {
   success: boolean;
   message?: string;
   error?: string;
+  fieldErrors?: ContactFieldErrors;
 };

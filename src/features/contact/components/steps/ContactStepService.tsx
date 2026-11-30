@@ -10,24 +10,34 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface ContactStepServiceProps {
   selectedService: string;
   onSelect: (serviceId: string) => void;
+  error?: string;
 }
 
-export function ContactStepService({ selectedService, onSelect }: ContactStepServiceProps) {
+export function ContactStepService({ selectedService, onSelect, error }: ContactStepServiceProps) {
   return (
     <div className="space-y-1.5 sm:space-y-2">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-        <label className="text-[13px] sm:text-xs uppercase tracking-wider text-slate-900 font-bold">
+        <label className={cn("text-[13px] sm:text-xs uppercase tracking-wider font-bold", error ? "text-red-600" : "text-slate-900")}>
           1. Domaine de Fabrication
         </label>
         <span className="text-[10px] sm:text-[11px] text-slate-500">Discipline atelier</span>
       </div>
 
-      <Select onValueChange={onSelect}>
-        <SelectTrigger className="w-full h-11 sm:h-12 px-4 rounded-xl bg-slate-50/70 border-slate-200 text-slate-900 text-xs sm:text-sm font-medium hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
+      <Select value={selectedService} onValueChange={onSelect}>
+        <SelectTrigger
+          aria-invalid={Boolean(error)}
+          className={cn(
+            "w-full h-11 sm:h-12 px-4 rounded-xl text-slate-900 text-xs sm:text-sm font-medium transition-all",
+            error
+              ? "bg-red-50/60 border-red-500 focus:ring-2 focus:ring-red-500/20 focus:border-red-600"
+              : "bg-slate-50/70 border-slate-200 hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900"
+          )}
+        >
           <SelectValue placeholder="Sélectionnez un domaine..." />
         </SelectTrigger>
         <SelectContent className="bg-white/95 backdrop-blur-md border-slate-200 shadow-xl rounded-xl z-50 ">
@@ -50,6 +60,7 @@ export function ContactStepService({ selectedService, onSelect }: ContactStepSer
           ))}
         </SelectContent>
       </Select>
+      {error && <p className="text-[11px] font-medium text-red-600">{error}</p>}
     </div>
   );
 }

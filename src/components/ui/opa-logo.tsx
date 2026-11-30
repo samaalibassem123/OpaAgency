@@ -27,6 +27,7 @@ export function OpaLogo({
         width={width}
         height={height}
         priority={priority}
+        style={{ width: "auto" }}
         className="h-9 sm:h-10 w-auto object-contain"
       />
     </div>

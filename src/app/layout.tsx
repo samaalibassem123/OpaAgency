@@ -5,6 +5,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { ToastProvider } from "@/components/providers/ToastProvider";
 import { Analytics } from "@vercel/analytics/next"
 // Single unified modern sans-serif font across the entire website
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
@@ -176,6 +177,7 @@ export default async function RootLayout({
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>
+        <ToastProvider />
       </body>
       <Analytics />
     </html>

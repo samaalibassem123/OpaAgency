@@ -4,6 +4,7 @@ export * from "./server/actions";
 export * from "./server/queries";
 export * from "./components/ContactForm";
 export * from "./components/ContactSummary";
+export * from "./components/ContactSuccessDialog";
 export * from "./components/steps/ContactStepService";
 export * from "./components/steps/ContactStepQuantity";
 export * from "./components/steps/ContactStepContactInfo";

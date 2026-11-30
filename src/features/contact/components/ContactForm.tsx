@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { ContactFormData } from "../types";
+import { toast } from "react-toastify";
+import { ContactFieldErrors, ContactFormData } from "../types";
 import { submitContactAction } from "../server/actions";
 import {
   Send,
   Loader2,
   CheckCircle2,
-  AlertCircle,
   ShieldCheck,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,60 +23,82 @@ import { ContactStepQuantity } from "./steps/ContactStepQuantity";
 import { ContactStepContactInfo } from "./steps/ContactStepContactInfo";
 import { ContactStepDetails } from "./steps/ContactStepDetails";
 import { ContactSummary } from "./ContactSummary";
+import { ContactSuccessDialog } from "./ContactSuccessDialog";
 
 export interface ContactFormProps {
   className?: string;
-  onSuccess?: (data: ContactFormData) => void;
+
 }
 
-export function ContactForm({ className, onSuccess }: ContactFormProps) {
-  const [formData, setFormData] = useState<ContactFormData>({
-    fullName: "",
-    company: "",
-    phone: "",
-    email: "",
-    serviceType: "Packaging & Boîtes Rigides",
-    quantity: "500 - 1 000 ex",
-    paperFinishPreference: "Dorure à chaud & Pelliculage mat",
-    projectDetails: "",
-  });
+const INITIAL_FORM_DATA: ContactFormData = {
+  fullName: "",
+  company: "",
+  phone: "",
+  email: "",
+  serviceType: "",
+  quantity: "",
+  paperFinishPreference: "",
+  projectDetails: "",
+};
+
+export function ContactForm({ className }: ContactFormProps) {
+  const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM_DATA);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
+  const [successOpen, setSuccessOpen] = useState(false);
+
+  const hasErrors = Object.keys(fieldErrors).length > 0;
+
+  const clearFieldError = (field: keyof ContactFormData) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    clearFieldError(name as keyof ContactFormData);
   };
 
   const handleSelectService = (serviceId: string) => {
     setFormData((prev) => ({ ...prev, serviceType: serviceId }));
+    clearFieldError("serviceType");
   };
 
   const handleSelectQuantity = (qty: string) => {
     setFormData((prev) => ({ ...prev, quantity: qty }));
+    clearFieldError("quantity");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setError(null);
-    setSubmitted(false);
+    setFieldErrors({});
 
     try {
       const res = await submitContactAction(formData);
       if (res.success) {
-        setSubmitted(true);
-        onSuccess?.(formData);
+        const submittedData = { ...formData };
+        setFormData(INITIAL_FORM_DATA);
+        setFieldErrors({});
+        setSuccessOpen(true);
+
       } else {
-        setError(res.error || "Une erreur est survenue lors de l'envoi.");
+        if (res.fieldErrors) {
+          setFieldErrors(res.fieldErrors);
+        }
+        toast.error(res.error || "Une erreur est survenue lors de l'envoi.");
       }
     } catch (err) {
       console.error("Contact action error:", err);
-      setError("Impossible de soumettre votre demande. Veuillez réessayer.");
+      toast.error("Impossible de soumettre votre demande. Veuillez réessayer.");
     } finally {
       setIsSubmitting(false);
     }
@@ -109,16 +130,18 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
       </CardHeader>
 
       <CardContent className="p-4 sm:p-7 lg:p-8">
-        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
+        <form noValidate onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
           {/* Steps 1 & 2: Discipline & Quantity Selectors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             <ContactStepService
               selectedService={formData.serviceType}
               onSelect={handleSelectService}
+              error={fieldErrors.serviceType}
             />
             <ContactStepQuantity
               selectedQuantity={formData.quantity}
               onSelect={handleSelectQuantity}
+              error={fieldErrors.quantity}
             />
           </div>
 
@@ -130,6 +153,7 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
             company={formData.company}
             phone={formData.phone}
             email={formData.email}
+            errors={fieldErrors}
             onChange={handleChange}
           />
 
@@ -139,6 +163,7 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
           <ContactStepDetails
             paperFinishPreference={formData.paperFinishPreference}
             projectDetails={formData.projectDetails}
+            errors={fieldErrors}
             onChange={handleChange}
           />
 
@@ -148,12 +173,12 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
           <ContactSummary formData={formData} />
 
           {/* Submission Action Button using shadcn Button */}
-          <div className="pt-1">
+          <div className="pt-1 space-y-2">
             <Button
               type="submit"
               size="lg"
-              disabled={isSubmitting}
-              className="w-full rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#2DB8D3] via-[#D41A78] to-[#F3C215] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg h-12 sm:h-14 transition-all hover:scale-[1.008] disabled:opacity-70 disabled:pointer-events-none"
+              disabled={isSubmitting || hasErrors}
+              className="w-full rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#2DB8D3] via-[#D41A78] to-[#F3C215] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg h-12 sm:h-14 transition-all hover:scale-[1.008] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               {isSubmitting ? (
                 <>
@@ -168,42 +193,12 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
                 </>
               )}
             </Button>
+            {hasErrors && (
+              <p className="text-center text-xs font-medium text-red-600">
+                Veuillez corriger tous les champs en rouge pour envoyer votre demande.
+              </p>
+            )}
           </div>
-
-          {/* Error & Confirmation messages */}
-          <AnimatePresence>
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 flex items-start gap-3"
-              >
-                <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-rose-600 mt-0.5" />
-                <div className="space-y-0.5 sm:space-y-1">
-                  <span className="font-bold block">Erreur de validation</span>
-                  <span className="text-[11px] sm:text-xs text-rose-800 block">{error}</span>
-                </div>
-              </motion.div>
-            )}
-
-            {submitted && (
-              <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 flex items-start gap-3"
-              >
-                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-emerald-600 mt-0.5" />
-                <div className="space-y-0.5 sm:space-y-1">
-                  <span className="font-bold block">Demande enregistrée avec succès !</span>
-                  <span className="text-[11px] sm:text-xs text-emerald-800 block">
-                    Votre cahier des charges a bien été transmis à notre atelier. Notre équipe vous répondra sous 24h ouvrées.
-                  </span>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Responsive Reassurance Strip */}
           <div className="flex  items-center justify-between flex-row sm:flex-col  w-full text-[11px] ">
@@ -224,6 +219,9 @@ export function ContactForm({ className, onSuccess }: ContactFormProps) {
           </div>
         </form>
       </CardContent>
+
+      {/* Success Popout Modal */}
+      <ContactSuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
     </Card>
   );
 }

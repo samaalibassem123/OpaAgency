@@ -26,22 +26,22 @@ export function ContactStepService({ selectedService, onSelect }: ContactStepSer
         <span className="text-[10px] sm:text-[11px] text-slate-500">Discipline atelier</span>
       </div>
 
-      <Select value={selectedService} onValueChange={onSelect}>
-        <SelectTrigger className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50/70 border-slate-200 text-slate-900 text-xs sm:text-sm font-medium hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
+      <Select onValueChange={onSelect}>
+        <SelectTrigger className="w-full h-11 sm:h-12 px-4 rounded-xl bg-slate-50/70 border-slate-200 text-slate-900 text-xs sm:text-sm font-medium hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
           <SelectValue placeholder="Sélectionnez un domaine..." />
         </SelectTrigger>
-        <SelectContent className="bg-white/95 backdrop-blur-md border-slate-200 shadow-xl rounded-xl p-1 z-50 max-h-72">
+        <SelectContent className="bg-white/95 backdrop-blur-md border-slate-200 shadow-xl rounded-xl z-50 ">
           {SERVICE_OPTIONS.map((srv) => (
             <SelectItem
               key={srv.id}
-              value={srv.id}
-              className="py-2.5 px-3 cursor-pointer rounded-lg text-slate-800 focus:bg-slate-100 focus:text-slate-950 font-medium my-0.5"
+              value={srv.label}
+              className=" hover:bg-slate-100 hover:text-slate-950 cursor-pointer rounded-lg text-slate-800 focus:bg-slate-100 focus:text-slate-950 font-medium "
             >
               <div className="flex items-center justify-between w-full gap-2 min-w-0">
-                <span className="font-semibold text-xs sm:text-sm truncate">{srv.id}</span>
+                <span className="font-semibold text-xs sm:text-sm truncate">{srv.label}</span>
                 <Badge
                   variant="outline"
-                  className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-1.5 sm:px-2 py-0.5 bg-slate-100 text-slate-600 border-slate-200 shrink-0"
+                  className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-slate-100 text-slate-600 border-slate-200 shrink-0"
                 >
                   {srv.tag}
                 </Badge>

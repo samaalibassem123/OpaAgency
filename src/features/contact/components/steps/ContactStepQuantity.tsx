@@ -25,8 +25,8 @@ export function ContactStepQuantity({ selectedQuantity, onSelect }: ContactStepQ
         <span className="text-[10px] sm:text-[11px] text-slate-500">Tirage souhaité</span>
       </div>
 
-      <Select value={selectedQuantity} onValueChange={onSelect}>
-        <SelectTrigger className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50/70 border-slate-200 text-slate-900 text-xs sm:text-sm font-medium hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
+      <Select onValueChange={onSelect}>
+        <SelectTrigger className="w-full h-11 sm:h-12 px-4 rounded-xl bg-slate-50/70 border-slate-200 text-slate-900 text-xs sm:text-sm font-medium hover:bg-slate-50 hover:border-slate-300 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
           <SelectValue placeholder="Sélectionnez un volume..." />
         </SelectTrigger>
         <SelectContent className="bg-white/95 backdrop-blur-md border-slate-200 shadow-xl rounded-xl p-1 z-50 max-h-72">
@@ -34,7 +34,7 @@ export function ContactStepQuantity({ selectedQuantity, onSelect }: ContactStepQ
             <SelectItem
               key={qty}
               value={qty}
-              className="py-2.5 px-3 cursor-pointer rounded-lg text-slate-800 focus:bg-slate-100 focus:text-slate-950 font-medium my-0.5"
+              className="hover:bg-slate-100 hover:text-slate-950 py-4 cursor-pointer rounded-lg text-slate-800 focus:bg-slate-100 focus:text-slate-950 font-medium my-0.5"
             >
               <span className="font-semibold text-xs sm:text-sm">{qty}</span>
             </SelectItem>

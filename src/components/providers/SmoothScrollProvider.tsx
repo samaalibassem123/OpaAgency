@@ -26,7 +26,7 @@ export function SmoothScrollProvider({
 
     // Initialize Lenis smooth scrolling with responsive, fast-reacting feel
     const lenis = new Lenis({
-      duration: 1.0,
+      duration: 3,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
@@ -67,7 +67,7 @@ export function SmoothScrollProvider({
           e.preventDefault();
           lenis.scrollTo(destination as HTMLElement, {
             offset: -75,
-            duration: 0.85,
+            duration: 2,
           });
         }
       }

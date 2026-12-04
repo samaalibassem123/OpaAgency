@@ -240,7 +240,7 @@ export function PerspectiveTunnelHero({
   });
   // Ultra-smooth spring smoothing
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 40,
+    stiffness: 150,
     damping: 30,
     mass: 1.5,
     restDelta: 0.001,

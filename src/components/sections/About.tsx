@@ -14,7 +14,7 @@ export function About() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={containerRef} id="about" className="relative py-24 sm:py-32 bg-white overflow-hidden">
+    <section ref={containerRef} id="about" className="relative pb-24 sm:pb-32 bg-transparent  overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 lg:mb-20 items-end">

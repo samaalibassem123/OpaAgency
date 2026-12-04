@@ -238,14 +238,13 @@ export function PerspectiveTunnelHero({
     target: trackRef,
     offset: ["start start", "end end"],
   });
-
-  // Smooth spring smoothing for buttery scrollbar feel
+  // Ultra-smooth spring smoothing
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 300,
-    damping: 40,
-    restDelta: 0.5,
+    stiffness: 150,
+    damping: 30,
+    mass: 1.5,
+    restDelta: 0.001,
   });
-
   // Camera parallax strictly on desktop with real mouse
   const pointer = useCameraParallax(!reduce && !stage.isMobile);
 
@@ -344,7 +343,7 @@ export function PerspectiveTunnelHero({
           ))}
         </div>
 
-        {/* Subtle Scroll Hint */}
+        {/* Subtle Scroll Hint 
         <motion.div
           style={{ opacity: promptOpacity }}
           className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none z-20 text-slate-400 select-none"
@@ -359,7 +358,7 @@ export function PerspectiveTunnelHero({
               className="w-1 h-1 rounded-full bg-slate-400"
             />
           </div>
-        </motion.div>
+        </motion.div>*/}
       </div>
     </div>
   );

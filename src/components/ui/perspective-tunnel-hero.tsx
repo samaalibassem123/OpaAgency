@@ -241,9 +241,9 @@ export function PerspectiveTunnelHero({
 
   // Smooth spring smoothing for buttery scrollbar feel
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 300,
-    damping: 40,
-    restDelta: 0.5,
+    stiffness: 20,
+    damping: 10,
+    restDelta: 0.00002,
   });
 
   // Camera parallax strictly on desktop with real mouse
